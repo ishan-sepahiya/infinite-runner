@@ -367,23 +367,7 @@ int main(int argc, char* argv[]) {
         }
         
         // Draw player with animation
-        static bool checkedOnce = false;
-        if (!checkedOnce) {
-            SDL_Log("First frame render. Player texture: %p", player.texture);
-            
-            if (player.texture) {
-                int w, h;
-                SDL_Texture* playerTexture = loadTexture("player.png", renderer);
-                SDL_Log("Reloaded player texture: %p", playerTexture);
-                SDL_QueryTexture(player.texture, NULL, NULL, &w, &h);
-                SDL_Log("Texture dimensions: %dx%d", w, h);
-                
-            }else{
-                SDL_Texture* playerTexture = loadTexture("player.png", renderer);
-                SDL_Log("Reloaded player texture: %p", playerTexture);
-            }
-            checkedOnce = true; 
-        }
+        
         player.render(renderer);
         
         // Draw obstacles
